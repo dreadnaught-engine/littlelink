@@ -14,21 +14,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <!-- Page Title - Change this to your name/brand (50-60 characters recommended) -->
-    <title>Homebased Systems Incorporated</title>
+    <title>JACK</title>
     <link rel="icon" type="image/png" href="images/avatar.png"> <!-- Update this with your own favicon -->
 
     <!-- Meta Description - Write a description (150-160 characters recommended) -->
-    <meta name="description" content="Systems designed for your home.">
-
-    <!-- Canonical URL - Helps prevent duplicate content issues -->
-    <link rel="canonical" href="https://hsi.homes">
+    <meta name="description" content="Links and updates from JACK.">
+    <meta name="robots" content="noindex, nofollow">
 
     <!-- Author Information -->
-    <meta name="author" content="Homebased Systems Incorporated">
+    <meta name="author" content="JACK">
 
     <!-- Browser UI Color - Matches the default light/dark theme backgrounds -->
-    <meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#090d1a" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f4e6c8" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
 
     <!-- Social Sharing (Open Graph & Twitter) - Uncomment and fill in to control how your page
          looks when shared on social platforms and in chat apps.
@@ -76,36 +74,22 @@
 
               Be sure to replace the src with your own image path and update the alt text
             -->
-            <img class="avatar avatar--rounded" src="images/avatar.png" srcset="images/avatar@2x.png 2x" alt="Homebased Systems Incorporated" width="128" height="128" fetchpriority="high">
-            <script>
-              (function () {
-                var img = document.currentScript.previousElementSibling;
-                var picks = ['avatar', 'avatar-circuit', 'avatar-server'];
-                var last = null;
-                try { last = sessionStorage.getItem('hsiAvatar'); } catch (e) {}
-                var pool = picks.filter(function (pick) { return pick !== last; });
-                if (!pool.length) pool = picks;
-                var pick = pool[Math.floor(Math.random() * pool.length)];
-                try { sessionStorage.setItem('hsiAvatar', pick); } catch (e) {}
-                img.src = 'images/' + pick + '.png';
-                img.srcset = 'images/' + pick + '@2x.png 2x';
-              })();
-            </script>
+            <img class="avatar avatar--rounded" src="images/avatar.png" srcset="images/avatar@2x.png 2x" alt="JACK" width="128" height="128" fetchpriority="high">
 
             <!-- Replace with your name or brand -->
-            <h1>Homebased Systems Incorporated</h1>
+            <h1>JACK</h1>
 
             <!-- Add a short description about yourself or your brand -->
-            <p>Systems designed for your home.</p>
+            <p>Indie game dev building a custom Rust engine.</p>
 
             <!-- All your buttons go here -->
             <nav class="button-stack" aria-label="Links">
 
-              <!-- Default LittleLink -->
-              <a class="button button-default" href="https://hsi.homes"><img class="icon" aria-hidden="true" src="images/icons/littlelink.svg" alt="LittleLink Logo">hsi.homes</a>
-
               <!-- Dreadnaught Devlog -->
               <a class="button button-default button-featured" href="https://dreadnaught-engine.github.io/" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/generic-blog.svg" alt="Devlog Icon"><span class="button-copy"><span class="button-title">Dreadnaught Devlog</span><span class="button-subtitle">Custom Rust game engine &amp; dev updates</span></span></a>
+
+              <!-- X -->
+              <a class="button button-x" href="https://x.com/JACKONTMON" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/x.svg" alt="X Logo">X · @JACKONTMON</a>
 
               <!-- Archived button snippets live in buttons-reference.html -->
 
