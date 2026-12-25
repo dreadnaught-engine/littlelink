@@ -74,6 +74,20 @@
               Be sure to replace the src with your own image path and update the alt text
             -->
             <img class="avatar avatar--rounded" src="images/avatar.png" srcset="images/avatar@2x.png 2x" alt="Homebased Systems Incorporated" width="128" height="128" fetchpriority="high">
+            <script>
+              (function () {
+                var img = document.currentScript.previousElementSibling;
+                var picks = ['avatar', 'avatar-circuit', 'avatar-server'];
+                var last = null;
+                try { last = sessionStorage.getItem('hsiAvatar'); } catch (e) {}
+                var pool = picks.filter(function (pick) { return pick !== last; });
+                if (!pool.length) pool = picks;
+                var pick = pool[Math.floor(Math.random() * pool.length)];
+                try { sessionStorage.setItem('hsiAvatar', pick); } catch (e) {}
+                img.src = 'images/' + pick + '.png';
+                img.srcset = 'images/' + pick + '@2x.png 2x';
+              })();
+            </script>
 
             <!-- Replace with your name or brand -->
             <h1>Homebased Systems Incorporated</h1>
@@ -85,7 +99,7 @@
             <nav class="button-stack" aria-label="Links">
 
               <!-- Default LittleLink -->
-              <a class="button button-default" href="https://hsi.homes" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/littlelink.svg" alt="LittleLink Logo">LittleLink</a>
+              <a class="button button-default" href="https://hsi.homes"><img class="icon" aria-hidden="true" src="images/icons/littlelink.svg" alt="LittleLink Logo">LittleLink</a>
 
               <!-- Dreadnaught Devlog -->
               <a class="button button-default" href="https://dreadnaught-engine.github.io/" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/generic-blog.svg" alt="Devlog Icon">Dreadnaught Devlog</a>
