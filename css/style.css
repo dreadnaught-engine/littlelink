@@ -327,17 +327,22 @@ ul li {
 
 /* JACK workshop polish
   –––––––––––––––––––––––––––––––––––––––––––––––––– */
-:root {
-	--jack-accent:#c46a32;
-	--jack-text:#0b1020;
-	--jack-muted:#6b5a42;
-	--jack-card:#fff6e4;
-	--jack-card-border:rgba(11,16,32,0.1);
-	--jack-card-shadow:0 10px 28px rgba(11,16,32,0.08);
-	--jack-grid:rgba(11,16,32,0.05);
-	--jack-glow:rgba(240,163,107,0.22);
-	--jack-avatar-border:rgba(11,16,32,0.12);
-	--jack-avatar-halo:0 0 0 6px rgba(240,163,107,0.16),0 14px 36px rgba(196,106,50,0.16);
+:root,
+:root.theme-light,
+:root.theme-dark,
+:root.theme-auto {
+	color-scheme:dark;
+	--jack-accent:#f0a36b;
+	--jack-text:#f5f1e8;
+	--jack-muted:#d4c4a8;
+	--jack-card:#151b2e;
+	--jack-card-hover:#191e30;
+	--jack-card-border:rgba(245,241,232,0.12);
+	--jack-card-shadow:0 12px 30px rgba(2,6,18,0.38);
+	--jack-grid:rgba(245,241,232,0.035);
+	--jack-glow:rgba(240,163,107,0.14);
+	--jack-avatar-border:rgba(240,163,107,0.28);
+	--jack-avatar-halo:0 0 0 1px rgba(21,27,46,0.9),0 0 0 5px rgba(240,163,107,0.12),0 14px 32px rgba(8,12,24,0.55);
 	--jack-font-sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
 	--jack-font-display:"Space Grotesk","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
@@ -346,13 +351,17 @@ html {
 	min-height:100%;
 }
 
-body {
+body,
+:root.theme-light body,
+:root.theme-dark body,
+:root.theme-auto body {
 	position:relative;
 	min-height:100vh;
-	background-color:#f4e6c8;
+	background-color:#0b0f1c;
 	background-image:
-		radial-gradient(ellipse 34rem 22rem at 50% 7.5rem,var(--jack-glow),transparent 68%),
-		linear-gradient(180deg,#f4e6c8 0%,#ead7b0 100%);
+		radial-gradient(ellipse 36rem 24rem at 50% 6.5rem,var(--jack-glow),transparent 70%),
+		radial-gradient(ellipse 80% 70% at 50% 40%,transparent 42%,rgba(5,8,16,0.55) 100%),
+		linear-gradient(180deg,#0b0f1c 0%,#0e1324 100%);
 	background-repeat:no-repeat;
 	color:var(--jack-text);
 	font-family:var(--jack-font-sans);
@@ -370,7 +379,7 @@ body::before {
 		linear-gradient(var(--jack-grid) 1px,transparent 1px),
 		linear-gradient(90deg,var(--jack-grid) 1px,transparent 1px);
 	background-size:28px 28px;
-	opacity:0.7;
+	opacity:0.85;
 }
 
 .container,
@@ -394,6 +403,15 @@ h1 {
 	color:var(--jack-text);
 }
 
+.container p,
+.container-left p,
+.container-left,
+.container-left h1,
+.container-left h2,
+.container-left h3 {
+	color:var(--jack-text);
+}
+
 .container p {
 	margin:0 0 2rem 0;
 	font-family:var(--jack-font-sans);
@@ -406,13 +424,14 @@ h1 {
 .avatar {
 	border:1px solid var(--jack-avatar-border);
 	box-shadow:var(--jack-avatar-halo);
+	background-color:#0b0f1c;
 	transition:box-shadow 0.25s ease,transform 0.25s ease,border-color 0.25s ease;
 }
 
 .avatar:hover {
 	transform:translateY(-1px);
-	border-color:rgba(240,163,107,0.55);
-	box-shadow:0 0 0 8px rgba(240,163,107,0.18),0 18px 40px rgba(196,106,50,0.2);
+	border-color:rgba(240,163,107,0.48);
+	box-shadow:0 0 0 1px rgba(21,27,46,0.95),0 0 0 6px rgba(240,163,107,0.16),0 16px 36px rgba(8,12,24,0.6);
 }
 
 .button-stack {
@@ -426,7 +445,8 @@ h1 {
 }
 
 .button-stack .button,
-.button-stack .button.button-default {
+.button-stack .button.button-default,
+.button-stack .button.button-x {
 	--button-text:var(--jack-text);
 	--button-background:var(--jack-card);
 	--button-border:1px solid var(--jack-card-border);
@@ -452,21 +472,24 @@ h1 {
 	width:1.2rem;
 	height:1.2rem;
 	margin-right:0.65rem;
-	filter:brightness(0) saturate(100%);
-	opacity:0.82;
+	filter:none;
+	opacity:0.94;
 }
 
 .button-stack .button:hover,
-.button-stack .button.button-default:hover {
-	color:var(--jack-text);
+.button-stack .button.button-default:hover,
+.button-stack .button.button-x:hover {
+	color:#ffffff;
 	filter:none;
 	transform:translateY(-2px);
 	border-color:var(--jack-accent);
-	box-shadow:0 12px 28px rgba(196,106,50,0.18);
+	background:var(--jack-card-hover);
+	box-shadow:0 12px 28px rgba(240,163,107,0.22);
 }
 
 .button-stack .button:focus-visible,
-.button-stack .button.button-default:focus-visible {
+.button-stack .button.button-default:focus-visible,
+.button-stack .button.button-x:focus-visible {
 	outline:2px solid var(--jack-accent);
 	outline-offset:3px;
 }
@@ -516,108 +539,26 @@ footer {
 	color:var(--jack-muted);
 }
 
-footer a {
+footer a,
+:root.theme-light footer a,
+:root.theme-dark footer a,
+:root.theme-auto footer a,
+:root.theme-light a:not(.button),
+:root.theme-dark a:not(.button),
+:root.theme-auto a:not(.button) {
 	color:var(--jack-muted);
 	text-decoration:underline;
 	text-underline-offset:0.15em;
 }
 
-footer a:hover {
-	color:var(--jack-accent);
-}
-
-:root.theme-light body {
-	background-color:#f4e6c8;
-	background-image:
-		radial-gradient(ellipse 34rem 22rem at 50% 7.5rem,rgba(240,163,107,0.22),transparent 68%),
-		linear-gradient(180deg,#f4e6c8 0%,#ead7b0 100%);
-	color:#0b1020;
-}
-
-:root.theme-dark {
-	--jack-accent:#f0a36b;
-	--jack-text:#f3ead7;
-	--jack-muted:#c9b89a;
-	--jack-card:rgba(244,230,200,0.06);
-	--jack-card-border:rgba(244,230,200,0.14);
-	--jack-card-shadow:0 12px 30px rgba(2,6,23,0.28);
-	--jack-grid:rgba(244,230,200,0.04);
-	--jack-glow:rgba(240,163,107,0.2);
-	--jack-avatar-border:rgba(244,230,200,0.18);
-	--jack-avatar-halo:0 0 0 6px rgba(240,163,107,0.16),0 16px 40px rgba(240,163,107,0.2);
-}
-
-:root.theme-dark body {
-	background-color:#0b1020;
-	background-image:
-		radial-gradient(ellipse 34rem 22rem at 50% 7.5rem,var(--jack-glow),transparent 68%),
-		linear-gradient(180deg,#0b1020 0%,#12182b 100%);
-	color:var(--jack-text);
-}
-
-:root.theme-dark .button-stack .icon {
-	filter:none;
-	opacity:0.92;
-}
-
-:root.theme-dark .button-stack .button:hover,
-:root.theme-dark .button-stack .button.button-default:hover {
-	color:#fff6e4;
-	background:rgba(244,230,200,0.08);
-}
-
-:root.theme-dark footer a,
-:root.theme-dark a:not(.button) {
-	color:#c9b89a;
-}
-
+footer a:hover,
+:root.theme-light footer a:hover,
 :root.theme-dark footer a:hover,
-:root.theme-dark a:not(.button):hover {
-	color:#f0a36b;
-}
-
-@media (prefers-color-scheme:dark) {
-	:root.theme-auto {
-		--jack-accent:#f0a36b;
-		--jack-text:#f3ead7;
-		--jack-muted:#c9b89a;
-		--jack-card:rgba(244,230,200,0.06);
-		--jack-card-border:rgba(244,230,200,0.14);
-		--jack-card-shadow:0 12px 30px rgba(2,6,23,0.28);
-		--jack-grid:rgba(244,230,200,0.04);
-		--jack-glow:rgba(240,163,107,0.2);
-		--jack-avatar-border:rgba(244,230,200,0.18);
-		--jack-avatar-halo:0 0 0 6px rgba(240,163,107,0.16),0 16px 40px rgba(240,163,107,0.2);
-	}
-
-	:root.theme-auto body {
-		background-color:#0b1020;
-		background-image:
-			radial-gradient(ellipse 34rem 22rem at 50% 7.5rem,var(--jack-glow),transparent 68%),
-			linear-gradient(180deg,#0b1020 0%,#12182b 100%);
-		color:var(--jack-text);
-	}
-
-	:root.theme-auto .button-stack .icon {
-		filter:none;
-		opacity:0.92;
-	}
-
-	:root.theme-auto .button-stack .button:hover,
-	:root.theme-auto .button-stack .button.button-default:hover {
-		color:#fff6e4;
-		background:rgba(244,230,200,0.08);
-	}
-
-	:root.theme-auto footer a,
-	:root.theme-auto a:not(.button) {
-		color:#c9b89a;
-	}
-
-	:root.theme-auto footer a:hover,
-	:root.theme-auto a:not(.button):hover {
-		color:#f0a36b;
-	}
+:root.theme-auto footer a:hover,
+:root.theme-light a:not(.button):hover,
+:root.theme-dark a:not(.button):hover,
+:root.theme-auto a:not(.button):hover {
+	color:var(--jack-accent);
 }
 
 @media (max-width:34.375rem) {
